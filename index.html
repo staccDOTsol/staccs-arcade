@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Stacc's Arcade — the $TOKEN side of openzoo</title>
-  <meta name="description" content="Everything that exists because of $TOKEN: a nearly-free casino, liqmonsta, the arena, buy-and-burn flywheels, burn for equity and the doublemint graph. The product is OpenZoo. This is the coin." />
+  <meta name="description" content="Everything that exists because of $TOKEN: a nearly-free casino, liqmonsta, the arena, buy-and-burn flywheels, burn for equity, glitch and the doublemint graph. The product is OpenZoo. This is the coin." />
   <meta name="theme-color" content="#070707" />
   <meta property="og:title" content="Stacc's Arcade — the $TOKEN side of openzoo" />
-  <meta property="og:description" content="Six machines that run on one coin. OpenZoo is the product; this is the circus." />
+  <meta property="og:description" content="Seven machines that run on one coin. OpenZoo is the product; this is the circus." />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:site" content="@STACCoverflow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -41,6 +41,19 @@
     .faint { color: var(--faint); }
     .muted { color: var(--muted); }
     .plate { background: var(--elevated); border: 1px solid var(--line); border-radius: var(--r-lg); }
+
+    /* the OpenZoo row: the product's nav, slim and quiet, above the Arcade's own bar */
+    .oz-row { border-bottom: 1px solid var(--line); background: var(--elevated); }
+    .oz-bar { padding: .55rem 1rem; gap: 1.25rem; font-size: .8rem; }
+    .oz-brand { font-size: .8rem; }
+    .oz-mark { width: 1.35rem; height: 1.35rem; font-size: .7rem; background: var(--fg); color: var(--bg); }
+    .oz-sub { color: var(--faint); font-weight: 400; margin-left: .25rem; }
+    .oz-nav { display: flex; gap: .85rem; color: var(--muted); }
+    .oz-nav a { text-decoration: none; white-space: nowrap; transition: color .15s var(--ease); }
+    .oz-nav a:hover { color: var(--fg); }
+    .oz-cmd { margin-left: auto; font-size: .72rem; color: var(--faint); white-space: nowrap; }
+    @media (max-width: 1023px) { .oz-sub, .oz-cmd { display: none; } .oz-nav { gap: .7rem; overflow-x: auto; scrollbar-width: none; } }
+    @media (max-width: 639px) { .oz-nav { display: none; } .oz-bar { justify-content: space-between; } }
 
     /* header */
     .site-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: color-mix(in oklab, var(--bg) 80%, transparent); backdrop-filter: blur(12px); }
@@ -125,8 +138,11 @@
     @media (min-width: 1024px) {
       .hero { padding-top: 5rem; }
       .hero .grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
-      .ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      /* 4 columns: the featured 2×2 with four standard cabinets beside it,
+         then the last two stretch to close the final row without a hole. */
+      .ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .cab.featured { grid-column: span 2; grid-row: span 2; }
+      .cab.wide { grid-column: span 2; }
     }
     @media (max-width: 1023px) { .nav { display: none; } }
     @media (prefers-reduced-motion: reduce) {
@@ -136,6 +152,19 @@
 </head>
 <body>
   <header class="site-header">
+    <div class="oz-row">
+      <div class="bar oz-bar">
+        <a class="brand oz-brand" href="https://openzoo.fun/core"><span class="mark oz-mark">O</span><span>OpenZoo</span><span class="oz-sub">access LLMs for less</span></a>
+        <nav class="oz-nav" aria-label="OpenZoo">
+          <a href="https://openzoo.fun/core#cli">Install</a>
+          <a href="https://openzoo.fun/core#models">Models</a>
+          <a href="https://openzoo.fun/works-with">Works with</a>
+          <a href="https://openzoo.fun/stats">Stats</a>
+          <a href="https://chat.openzoo.fun">Chat</a>
+        </nav>
+        <code class="oz-cmd">npx openzoo claude</code>
+      </div>
+    </div>
     <div class="bar">
       <a class="brand" href="/"><span class="mark">A</span><span>Stacc's Arcade</span></a>
       <nav class="nav" aria-label="Sections">
@@ -143,7 +172,7 @@
         <a href="#cabinets">Cabinets</a>
         <a href="https://x.com/STACCoverflow" target="_blank" rel="noreferrer">@STACCoverflow</a>
       </nav>
-      <a class="pill" href="https://openzoo.fun" style="margin-left:auto">OpenZoo, the product →</a>
+      <a class="pill" href="https://openzoo.fun/core" style="margin-left:auto">OpenZoo, the product →</a>
     </div>
   </header>
 
@@ -153,7 +182,7 @@
       <div>
         <p class="tag">insert coin · the $TOKEN side of openzoo</p>
         <h1>Stacc's <em>Arcade.</em></h1>
-        <p class="lede">Everything that exists because of $TOKEN. <a href="https://openzoo.fun">openzoo.fun</a> is the product and stays boring: what it is, how to install it, how to use it. This is the coin, and the six machines that run on it.</p>
+        <p class="lede">Everything that exists because of $TOKEN. <a href="https://openzoo.fun/core">openzoo.fun</a> is the product and stays boring: what it is, how to install it, how to use it. This is the coin, and the seven machines that run on it.</p>
       </div>
 
       <aside class="plate coin" id="coin">
@@ -185,7 +214,7 @@
   <section class="wrap cabinets" id="cabinets">
     <div class="rule">
       <p class="tag">the cabinets</p>
-      <p class="mono faint" style="font-size:.75rem">06 machines</p>
+      <p class="mono faint" style="font-size:.75rem">07 machines</p>
     </div>
     <ol class="ol">
       <li>
@@ -230,18 +259,28 @@
         </a>
       </li>
       <li>
-        <a class="plate cab" href="https://openzoo-burn.vercel.app">
+        <a class="plate cab" href="https://offering.openzoo.fun">
           <div class="top"><div><span class="num">05</span><span class="tag">burn for equity</span></div><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div>
           <div>
             <p class="name">burn for equity</p>
             <p class="body">Destroy liquid $TOKEN, receive membership units in a Delaware LLC. Every burn makes the next one worth less; the denominator only grows.</p>
-            <p class="cta">openzoo-burn.vercel.app</p>
+            <p class="cta">offering.openzoo.fun</p>
           </div>
         </a>
       </li>
       <li>
-        <a class="plate cab" href="https://doublemint-dash.vercel.app">
-          <div class="top"><div><span class="num">06</span><span class="tag">the constitution</span></div><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div>
+        <a class="plate cab wide" href="https://dash.openzoo.fun">
+          <div class="top"><div><span class="num">06</span><span class="tag">whirlpools</span></div><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div>
+          <div>
+            <p class="name">glitch</p>
+            <p class="body">Non-standard whirlpools around $TOKEN, watched live: the alts, the cycles, the dead ones and the keeper that tops them up.</p>
+            <p class="cta">dash.openzoo.fun</p>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="plate cab wide" href="https://doublemint-dash.vercel.app">
+          <div class="top"><div><span class="num">07</span><span class="tag">the constitution</span></div><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div>
           <div>
             <p class="name">doublemint</p>
             <p class="body">Tokens that print, sell, buy back and destroy themselves under rules committed on chain before a single unit existed. Live graph, trades, fee stream, thesis.</p>
@@ -255,10 +294,10 @@
 
   <footer>
     <div class="bar">
-      <a class="brand" href="https://openzoo.fun"><span class="mark" style="background:var(--elevated);color:var(--fg);border:1px solid var(--line)">O</span><span>OpenZoo is the product</span></a>
+      <a class="brand" href="https://openzoo.fun/core"><span class="mark" style="background:var(--elevated);color:var(--fg);border:1px solid var(--line)">O</span><span>OpenZoo is the product</span></a>
       <p class="fine">Stacc's Tangentially Aligned Crypto Consulting Services, LLC</p>
       <nav aria-label="Footer">
-        <a href="https://openzoo.fun">openzoo.fun</a>
+        <a href="https://openzoo.fun/core">openzoo.fun</a>
         <a href="https://openzoo.fun/privacy">privacy</a>
         <a href="https://openzoo.fun/terms">terms</a>
         <a href="https://x.com/STACCoverflow" target="_blank" rel="noreferrer" style="color:var(--accent)">@STACCoverflow</a>
